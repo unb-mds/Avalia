@@ -1,6 +1,6 @@
 # Agile Practices Quality Evaluator v4.0
 
-An advanced tool for evaluating agile software development practices in GitHub organizations using both quantitative metrics and AI-powered qualitative analysis.
+An advanced tool for evaluating agile software development practices in GitHub organizations using both quantitative metrics and AI-powered qualitative analysis. 
 
 ## Overview
 
