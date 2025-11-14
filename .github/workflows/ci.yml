@@ -1,12 +1,13 @@
 # Arquivo: .github/workflows/ci.yml
+# (Versão final, com as tarefas dos dois grupos)
+
 name: CI de Build e Teste
 
-# Define quando a action vai rodar
 on:
   push:
-    branches: [ main ] # Roda quando algo é enviado para a main
+    branches: [ main ]
   pull_request:
-    branches: [ main ] # Roda quando abrem um Pull Request para a main
+    branches: [ main ]
 
 jobs:
   # ----------------------------------------------
@@ -14,23 +15,52 @@ jobs:
   # ----------------------------------------------
   build:
     name: 1. Build (Instalar Dependências)
-    runs-on: ubuntu-latest # Usa uma máquina virtual Linux
+    runs-on: ubuntu-latest
     
     steps:
-      # 1. Baixa o código do seu repositório para a máquina virtual
       - name: Baixar o código
         uses: actions/checkout@v4
 
-      # 2. Configura o ambiente Python (o README pede 3.8+)
       - name: Configurar Python 3.8
         uses: actions/setup-python@v5
         with:
-          python-version: '3.8' # Usando a versão mínima pedida
-          cache: 'pip' # Guarda as dependências para rodar mais rápido
+          # O README do aval-mds.py pede Python 3.8+
+          python-version: '3.8' 
+          cache: 'pip'
 
-      # 3. Instala as dependências (este é o "build stage")
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          # Instala as dependências do projeto
+          pip install -r requirements.txt 
+          # Instala as dependências de TESTE (pytest)
+          pip install pytest 
+
+  # ----------------------------------------------
+  # Job 2: Test (Tarefa do Grupo 02)
+  # ----------------------------------------------
+  test:
+    name: 2. Rodar Testes Unitários
+    # 'needs' garante que este job só roda DEPOIS que o 'build' passar
+    needs: build 
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.8
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+          cache: 'pip'
+
       - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest # Instala a ferramenta de teste
+          pip install pytest
+
+      - name: Rodar os testes unitários
+        # Este comando procura e roda os testes na pasta /tests
+        run: pytest
