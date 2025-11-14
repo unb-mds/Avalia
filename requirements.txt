@@ -1,6 +1,12 @@
-PyGithub>=2.1.1
+# Dependências existentes
+PyGithub==2.1.1
 pandas>=2.0.0
-openpyxl>=3.1.0
+openpyxl==3.1.2
 numpy>=1.24.0
-openai>=1.30.0
-python-dotenv>=1.0.0
+openai==1.3.7
+python-dotenv==1.0.0
+
+# Dependências para testes
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
